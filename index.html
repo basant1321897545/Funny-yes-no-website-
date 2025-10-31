@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funny Yes-No Page</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #ffccdd; /* Light pink background */
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .btn-container {
+      position: relative;
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    #no {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+    }
+
+    #message {
+      font-size: 2rem;
+      margin-top: 50px;
+      display: none;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="question">I am gay 😏</h1>
+  <div class="btn-container">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+  <div id="message">I knew from the start 😎</div>
+
+  <!-- Sound effects -->
+  <audio id="moveSound" src="https://www.soundjay.com/button/sounds/button-16.mp3" preload="auto"></audio>
+  <audio id="clickSound" src="https://www.soundjay.com/button/sounds/button-29.mp3" preload="auto"></audio>
+
+  <script>
+    const yes = document.getElementById("yes");
+    const no = document.getElementById("no");
+    const question = document.getElementById("question");
+    const message = document.getElementById("message");
+    const moveSound = document.getElementById("moveSound");
+    const clickSound = document.getElementById("clickSound");
+    let moveCount = 0;
+
+    function moveNoButton() {
+      moveSound.currentTime = 0;
+      moveSound.play();
+
+      moveCount++;
+      const x = Math.random() * (window.innerWidth - no.offsetWidth - 20);
+      const y = Math.random() * (window.innerHeight - no.offsetHeight - 20);
+      no.style.left = `${x}px`;
+      no.style.top = `${y}px`;
+
+      if (moveCount > 5) {
+        // Move it near the Yes button and auto-click Yes
+        no.style.left = `${yes.getBoundingClientRect().left}px`;
+        no.style.top = `${yes.getBoundingClientRect().top - 40}px`;
+
+        setTimeout(() => {
+          yes.click();
+        }, 1000);
+      }
+    }
+
+    // For mobile & desktop both
+    no.addEventListener("click", moveNoButton);
+    no.addEventListener("touchstart", moveNoButton);
+
+    yes.addEventListener("click", () => {
+      clickSound.currentTime = 0;
+      clickSound.play();
+
+      question.style.display = "none";
+      document.querySelector(".btn-container").style.display = "none";
+      message.style.display = "block";
+    });
+  </script>
+</body>
